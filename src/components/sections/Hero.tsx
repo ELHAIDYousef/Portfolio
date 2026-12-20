@@ -3,48 +3,43 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import { Terminal } from "lucide-react";
+import { Terminal, Download } from "lucide-react";
+import { profile, hero, videos, docs } from "@/data/content";
+import { VideoEmbed } from "@/components/ui/VideoEmbed";
 
 export default function Hero() {
   const [text, setText] = useState("");
-  const fullText = "ELHAID Yousef";
-  const altText = "Densetsu Yh";
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
 
   useEffect(() => {
-    const ticker = setInterval(() => {
-      tick();
-    }, typingSpeed);
+    const currentText = loopNum % 2 === 0 ? profile.name : profile.typingAlt;
+    const fullyTyped = !isDeleting && text === currentText;
+    const fullyDeleted = isDeleting && text === "";
 
-    return () => clearInterval(ticker);
-  }, [text, isDeleting]);
+    let delay = isDeleting ? 60 : 150;
+    if (fullyTyped) delay = 2500; // pause before deleting
 
-  const tick = () => {
-    const currentText = loopNum % 2 === 0 ? fullText : altText;
-    const updatedText = isDeleting
-      ? currentText.substring(0, text.length - 1)
-      : currentText.substring(0, text.length + 1);
+    const timer = setTimeout(() => {
+      if (fullyTyped) {
+        setIsDeleting(true);
+      } else if (fullyDeleted) {
+        setIsDeleting(false);
+        setLoopNum((n) => n + 1);
+      } else {
+        setText(
+          isDeleting
+            ? currentText.substring(0, text.length - 1)
+            : currentText.substring(0, text.length + 1),
+        );
+      }
+    }, delay);
 
-    setText(updatedText);
-
-    if (isDeleting) {
-      setTypingSpeed((prev) => prev / 2);
-    }
-
-    if (!isDeleting && updatedText === currentText) {
-      setIsDeleting(true);
-      setTypingSpeed(2500); // Pause before deleting
-    } else if (isDeleting && updatedText === "") {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-      setTypingSpeed(150);
-    }
-  };
+    return () => clearTimeout(timer);
+  }, [text, isDeleting, loopNum]);
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-24 pb-16 border-b border-border/40">
+    <section id="home" className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-28 pb-16 border-b border-border/40">
       {/* Creative Animated Background */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-black">
         {/* Animated grid */}
@@ -101,16 +96,16 @@ export default function Hero() {
           className="mb-10 inline-flex items-center rounded-full border border-[#44FE54]/40 bg-[#44FE54]/10 px-5 py-2.5 text-base md:text-lg lg:text-xl font-medium text-[#44FE54] shadow-[0_0_20px_rgba(68,254,84,0.2)] backdrop-blur-sm"
         >
           <Terminal className="mr-3 h-5 w-5 md:h-6 md:w-6" />
-          <span>System.out.println("Hello, World!");</span>
+          <span>{`System.out.println("Hello, World!");`}</span>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="h-24 sm:h-32 mb-4 flex items-center justify-center"
+          className="h-16 sm:h-24 mb-2 flex items-center justify-center"
         >
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#44FE54] drop-shadow-xl whitespace-nowrap">
+          <h1 className="text-[1.7rem] min-[400px]:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#44FE54] drop-shadow-xl whitespace-nowrap">
             {text}
             <span className="inline-block animate-pulse text-[#44FE54] font-light opacity-80 -ml-1 drop-shadow-[0_0_10px_rgba(68,254,84,0.8)]">
               |
@@ -122,27 +117,48 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-12 text-2xl sm:text-3xl font-mono text-zinc-300 flex items-center justify-center tracking-wide"
+          className="mb-8 text-base sm:text-2xl font-mono text-zinc-300 flex items-center justify-center tracking-wide"
         >
-          <span>&gt; Software Engineer</span>
+          <span>&gt; {profile.title}</span>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
+          className="w-full max-w-2xl mb-10"
+        >
+          <VideoEmbed id={videos.hyperdocTour} title={hero.tourTitle} />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="flex flex-col sm:flex-row gap-4"
         >
           <Button
             size="lg"
-            className="font-mono text-lg px-10 h-14 bg-[#44FE54] text-black hover:bg-white transition-all duration-300 shadow-[0_0_25px_rgba(68,254,84,0.4)] hover:shadow-[0_0_40px_rgba(255,255,255,0.6)] hover:-translate-y-1"
+            className="font-mono text-base px-8 h-14 bg-[#44FE54] text-black hover:bg-white transition-all duration-300 shadow-[0_0_25px_rgba(68,254,84,0.4)] hover:shadow-[0_0_40px_rgba(255,255,255,0.6)] hover:-translate-y-1"
             onClick={() => {
               document
-                .getElementById("contact")
+                .getElementById("job-offer")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            <Terminal className="mr-3 h-6 w-6" />
-            Contact Me
+            <Terminal className="mr-3 h-5 w-5" />
+            {hero.jobButton}
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="font-mono text-base px-8 h-14 border-[#44FE54]/50 text-[#44FE54] bg-transparent hover:bg-[#44FE54]/10 hover:text-[#44FE54]"
+          >
+            <a href={docs.resume} target="_blank" rel="noopener noreferrer">
+              <Download className="mr-3 h-5 w-5" />
+              {hero.resumeButton}
+            </a>
           </Button>
         </motion.div>
       </div>

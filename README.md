@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yousef ELHAID — Hyperdoc & Portfolio
 
-## Getting Started
+A single-page website that links every part of my job application in one place: the job offer and how I match it, resumes (ATS and human), cover letter, videos, LinkedIn, about, experience, projects, skills, certifications and contact. Built for my ENSET English class, targeting the **Ostorlab Software Engineering Intern** position. All content is in English.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4, shadcn/ui, framer-motion, lucide-react
+- Deployed on Vercel
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3001
+npm run build    # production build
+npm run lint
+npm test         # unit tests for src/lib (Node's built-in test runner)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text lives in **`src/data/content.ts`**: profile, job offer, experience, projects, skills, certifications, contact and the YouTube video ids (`videos.hyperdocTour`, `videos.videoResume`, `videos.pitch`). An empty video id shows a "Video coming soon" placeholder.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Put the PDFs in `public/docs/` with these exact names:
 
-## Learn More
+- `Yousef_ELHAID_Resume.pdf` (human resume)
+- `Yousef_ELHAID_Resume_ATS.pdf`
+- `Yousef_ELHAID_Cover_Letter.pdf`
 
-To learn more about Next.js, take a look at the following resources:
+## Security notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Security headers in `next.config.ts` (nosniff, referrer policy, frame deny, permissions policy).
+- External links use `target="_blank" rel="noopener noreferrer"`.
+- YouTube embeds use `youtube-nocookie.com`, and the video id is validated before use.
+- The contact form builds its `mailto:` link with `encodeURIComponent` on every value.
+- No tracking scripts, no secrets, no `dangerouslySetInnerHTML`.
