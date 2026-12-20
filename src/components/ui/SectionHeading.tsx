@@ -10,9 +10,11 @@ export function SectionHeading({ title }: SectionHeadingProps) {
   return (
     <div className="relative mb-16 flex flex-col justify-center items-center py-4">
       {/* Background large transparent text */}
-      <span className="absolute text-5xl md:text-8xl lg:text-9xl font-extrabold text-[#44FE54]/5 select-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap z-0 tracking-widest uppercase">
-        {title}
-      </span>
+      <div aria-hidden="true" className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none">
+        <span className="text-5xl md:text-8xl lg:text-9xl font-extrabold text-[#44FE54]/5 whitespace-nowrap tracking-widest uppercase">
+          {title}
+        </span>
+      </div>
       
       {/* Foreground actual title with underline */}
       <motion.div

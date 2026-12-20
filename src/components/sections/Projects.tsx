@@ -7,8 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Github } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProjectCover } from "@/components/ui/ProjectCover";
 import {
-  iconFor,
   projects,
   projectsSection,
   type Project,
@@ -16,41 +16,6 @@ import {
 } from "@/data/content";
 
 type Filter = (typeof projectsSection.filters)[number];
-
-function initials(title: string) {
-  const words = title.split(/[\s—\-+/&]+/).filter((w) => /^[A-Za-z]/.test(w));
-  return words.slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "P";
-}
-
-function Placeholder({ project }: { project: Project }) {
-  const icons = project.stack
-    .map((name) => ({ name, src: iconFor(name) }))
-    .filter((i): i is { name: string; src: string } => Boolean(i.src))
-    .slice(0, 4);
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[linear-gradient(to_right,#44FE5410_1px,transparent_1px),linear-gradient(to_bottom,#44FE5410_1px,transparent_1px)] bg-[size:20px_20px]">
-      <span aria-hidden="true" className="font-mono text-5xl font-bold text-[#44FE54]/70">
-        {initials(project.title)}
-      </span>
-      {icons.length > 0 && (
-        <div className="flex gap-2">
-          {icons.map((icon) => (
-            <img
-              key={icon.name}
-              src={icon.src}
-              alt={icon.name}
-              width={24}
-              height={24}
-              loading="lazy"
-              className="h-6 w-6 object-contain"
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const compact = project.kind !== "featured";
@@ -64,22 +29,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       layout
     >
       <Card className="group overflow-hidden bg-background/50 border-border/50 hover:border-primary/40 transition-colors h-full flex flex-col">
-        {!compact && (
-          <div className="relative aspect-video w-full overflow-hidden bg-muted/20 border-b border-border/50">
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={`Screenshot of ${project.title}`}
-                width={640}
-                height={360}
-                loading="lazy"
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : (
-              <Placeholder project={project} />
-            )}
-          </div>
-        )}
+        {!compact && <ProjectCover project={project} />}
 
         <CardContent className={`flex flex-col flex-grow ${compact ? "p-5" : "p-6"}`}>
           <div className="flex items-start justify-between gap-2 mb-2">
@@ -123,14 +73,44 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
+function CompactRow({ project }: { project: Project }) {
+  return (
+    <li className="flex items-center justify-between gap-3 rounded-lg border border-border/50 bg-background/50 px-4 py-3">
+      <div className="min-w-0">
+        <h4 className="font-semibold text-sm truncate">{project.title}</h4>
+        <p className="text-xs text-muted-foreground truncate">{project.description}</p>
+      </div>
+      <div className="flex shrink-0 gap-3">
+        {project.links.map((link) => (
+          <ExternalLink
+            key={link.url}
+            href={link.url}
+            aria-label={`${project.title} — ${link.label} on GitHub`}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            <Github className="h-5 w-5" />
+          </ExternalLink>
+        ))}
+      </div>
+    </li>
+  );
+}
+
 function Group({ title, kind, items }: { title?: string; kind: ProjectKind; items: Project[] }) {
   if (items.length === 0) return null;
   return (
     <div className="mb-12">
       {title && <h3 className="font-mono text-sm uppercase tracking-wider text-[#44FE54] mb-5">{title}</h3>}
+      {kind !== "featured" && (
+        <ul className="grid gap-2 md:hidden">
+          {items.map((project) => (
+            <CompactRow key={project.id} project={project} />
+          ))}
+        </ul>
+      )}
       <div
         className={`grid gap-6 ${
-          kind === "featured" ? "md:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"
+          kind === "featured" ? "md:grid-cols-2 lg:grid-cols-3" : "hidden md:grid md:grid-cols-2 lg:grid-cols-3"
         }`}
       >
         <AnimatePresence mode="popLayout">
@@ -150,7 +130,7 @@ export default function Projects() {
   const byKind = (kind: ProjectKind) => visible.filter((p) => p.kind === kind);
 
   return (
-    <section id="projects" className="py-24 px-4 md:px-8 border-b border-border/40 relative">
+    <section id="projects" className="py-24 px-4 md:px-8 border-b border-border/40 relative overflow-hidden">
       <div className="absolute left-0 bottom-1/4 -z-10 m-auto h-[300px] w-[300px] rounded-full bg-[#44FE54]/10 opacity-30 blur-[100px]"></div>
 
       <div className="max-w-5xl mx-auto">

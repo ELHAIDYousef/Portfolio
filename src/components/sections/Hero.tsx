@@ -10,33 +10,33 @@ import { VideoEmbed } from "@/components/ui/VideoEmbed";
 export default function Hero() {
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    const currentText = loopNum % 2 === 0 ? profile.name : profile.typingAlt;
-    const fullyTyped = !isDeleting && text === currentText;
+    const role = profile.roles[roleIndex % profile.roles.length];
+    const fullyTyped = !isDeleting && text === role;
     const fullyDeleted = isDeleting && text === "";
 
-    let delay = isDeleting ? 60 : 150;
-    if (fullyTyped) delay = 2500; // pause before deleting
+    let delay = isDeleting ? 45 : 90;
+    if (fullyTyped) delay = 1800; // pause before deleting
 
     const timer = setTimeout(() => {
       if (fullyTyped) {
         setIsDeleting(true);
       } else if (fullyDeleted) {
         setIsDeleting(false);
-        setLoopNum((n) => n + 1);
+        setRoleIndex((n) => (n + 1) % profile.roles.length);
       } else {
         setText(
           isDeleting
-            ? currentText.substring(0, text.length - 1)
-            : currentText.substring(0, text.length + 1),
+            ? role.substring(0, text.length - 1)
+            : role.substring(0, text.length + 1),
         );
       }
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum]);
+  }, [text, isDeleting, roleIndex]);
 
   return (
     <section id="home" className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-28 pb-16 border-b border-border/40">
@@ -99,27 +99,37 @@ export default function Hero() {
           <span>{`System.out.println("Hello, World!");`}</span>
         </motion.div>
 
-        <motion.div
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="h-16 sm:h-24 mb-2 flex items-center justify-center"
+          className="text-5xl sm:text-6xl lg:text-8xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#44FE54] drop-shadow-xl mb-4"
         >
-          <h1 className="text-[1.7rem] min-[400px]:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#44FE54] drop-shadow-xl whitespace-nowrap">
+          {profile.name}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          aria-label="Full Stack Developer"
+          className="h-10 mb-3 text-2xl sm:text-4xl font-semibold text-[#44FE54] flex items-center justify-center"
+        >
+          <span aria-hidden="true">
             {text}
-            <span className="inline-block animate-pulse text-[#44FE54] font-light opacity-80 -ml-1 drop-shadow-[0_0_10px_rgba(68,254,84,0.8)]">
+            <span className="inline-block animate-pulse font-light opacity-80 ml-0.5 drop-shadow-[0_0_10px_rgba(68,254,84,0.8)]">
               |
             </span>
-          </h1>
-        </motion.div>
+          </span>
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-8 text-base sm:text-2xl font-mono text-zinc-300 flex items-center justify-center tracking-wide"
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mb-8 text-sm sm:text-xl font-mono text-zinc-300 flex items-center justify-center tracking-wide"
         >
-          <span>&gt; {profile.title}</span>
+          <span>&gt; {profile.subtitle}</span>
         </motion.div>
 
         <motion.div

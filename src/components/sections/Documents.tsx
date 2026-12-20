@@ -9,7 +9,7 @@ import { documents } from "@/data/content";
 
 export default function Documents() {
   return (
-    <section id="documents" className="py-24 px-4 md:px-8 border-b border-border/40 relative">
+    <section id="documents" className="py-24 px-4 md:px-8 border-b border-border/40 relative overflow-hidden">
       <div className="max-w-5xl mx-auto">
         <SectionHeading title={documents.title} />
         <p className="text-center text-muted-foreground max-w-3xl mx-auto -mt-8 mb-12">

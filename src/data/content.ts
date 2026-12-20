@@ -8,14 +8,24 @@
 // Basics
 // ---------------------------------------------------------------------------
 export const profile = {
-  name: "ELHAID Yousef",
+  name: "Yousef ELHAID",
   title: "Software Engineering Student · Full Stack Developer",
-  typingAlt: "Full Stack Developer",
   email: "elhaidyousef@gmail.com",
   phone: "+212 696 21 09 74",
   location: "Mohammedia, Morocco",
   github: "https://github.com/ELHAIDYousef",
   linkedin: "https://www.linkedin.com/in/yousef-elhaid/",
+  /** Path of your photo, e.g. "/images/profile.jpg". Empty shows the "YE" initials. */
+  photo: "",
+  initials: "YE",
+  /** Roles typed under the name in the hero. */
+  roles: [
+    "Full Stack Developer",
+    "Backend Engineer",
+    "Microservices Builder",
+    "Security-minded Developer",
+  ],
+  subtitle: "Final-year software engineering student @ ENSET Mohammedia",
 };
 
 /** YouTube video ids (Unlisted videos). Leave "" until the video is online. */
@@ -29,10 +39,6 @@ export const docs = {
   resume: "/docs/Yousef_ELHAID_Resume.pdf",
   resumeAts: "/docs/Yousef_ELHAID_Resume_ATS.pdf",
   coverLetter: "/docs/Yousef_ELHAID_Cover_Letter.pdf",
-};
-
-export const footer = {
-  text: "Built with Next.js · Deployed on Vercel",
 };
 
 // ---------------------------------------------------------------------------
@@ -88,7 +94,7 @@ export const guide = {
     { title: "Job offer", description: "The Ostorlab internship and how I match it.", href: "#job-offer", icon: "briefcase" },
     { title: "Documents", description: "ATS resume, human resume and cover letter.", href: "#documents", icon: "file" },
     { title: "Videos", description: "Video resume (1 min) and pitch (3 min).", href: "#videos", icon: "video" },
-    { title: "LinkedIn", description: "My profile and the checklist I applied.", href: "#linkedin", icon: "linkedin" },
+    { title: "LinkedIn", description: "My professional profile.", href: "#linkedin", icon: "linkedin" },
     { title: "About", description: "Who I am in a few lines.", href: "#about", icon: "user" },
     { title: "Experience", description: "Four internships and my education.", href: "#experience", icon: "timeline" },
     { title: "Projects", description: "Code I built, with GitHub links.", href: "#projects", icon: "code" },
@@ -136,7 +142,7 @@ export const jobOffer = {
   match: [
     {
       offer: "Develop services, scanning pipelines",
-      proof: "Fraudly (7 microservices); OCP computer-vision pipeline over 45 cameras",
+      proof: "Fraudly (7 microservices); banking and e-commerce microservices; computer-vision detection pipeline at OCP",
     },
     {
       offer: "Clean, performant, secure APIs",
@@ -145,7 +151,7 @@ export const jobOffer = {
     },
     {
       offer: "Performance and scalability",
-      proof: "Server-side pagination on 14 pages (3LM); round-robin processing of 45 cameras (OCP)",
+      proof: "Server-side pagination (3LM); round-robin multi-camera processing (OCP); event-driven services with Kafka",
     },
     {
       offer: "AI-assisted coding, then review/test the code",
@@ -225,12 +231,11 @@ export const videosSection = {
 // ---------------------------------------------------------------------------
 export const linkedin = {
   title: "LinkedIn",
-  headline: "Software Engineering Student · Full Stack Developer", // replace with your real headline
+  headline:
+    "Full Stack Engineer | Java · Spring Boot · React · Docker · AWS | GLSID Student @ ENSET Mohammedia | Seeking PFE Internship 2027",
   linkLabel: "Open my LinkedIn profile",
-  checklistTitle: "Checklist applied",
-  /** Add your items here, one string each. */
-  checklist: [] as string[],
-  emptyChecklist: "Checklist coming soon.",
+  chipsTitle: "On my profile",
+  chips: ["About", "4 internships", "Projects with GitHub links", "12 certifications", "Skills"],
 };
 
 // ---------------------------------------------------------------------------
@@ -238,8 +243,18 @@ export const linkedin = {
 // ---------------------------------------------------------------------------
 export const about = {
   title: "About Me",
-  text:
-    "I'm a final-year software engineering student (GLSID) at ENSET Mohammedia. In four internships I built web services and REST APIs with Python, Java and JavaScript — from a computer-vision platform monitoring 45 cameras at OCP to a security audit of an HR platform at 3LM Solutions. I care about clean, secure and fast code, and I use AI-assisted coding (Claude Code, OpenCode) while reviewing and testing what it produces. I'm looking for a 6-month software engineering internship with a possible full-time role.",
+  paragraphs: [
+    "I'm Yousef, a final-year software engineering student (GLSID) at ENSET Mohammedia. I build complete web applications: secure REST APIs and microservices with Spring Boot and FastAPI, front ends with React and Angular, and deployments with Docker, CI/CD pipelines and AWS.",
+    "Through four internships and many personal and school projects, I've worked on computer-vision platforms, HR and e-learning systems, banking microservices, event-driven apps with Kafka, and DevOps pipelines. I care about clean, secure and maintainable code, and I use AI-assisted coding (Claude Code, OpenCode) while reviewing and testing everything it produces.",
+    "Outside code, I'm on the board of N7Geeks, the IT club of ENSET, where I help organize workshops and hackathons and create video content.",
+  ],
+  facts: [
+    { value: "4", label: "internships" },
+    { value: "40+", label: "public GitHub repositories" },
+    { value: "12", label: "certifications" },
+    { value: "Final year", label: "GLSID, ENSET" },
+  ],
+  photoAlt: "Portrait of Yousef ELHAID",
   buttonLabel: "Download CV",
 };
 
@@ -266,7 +281,7 @@ export const experience: TimelineItem[] = [
     org: "OCP Benguerir",
     date: "Jul.–Aug. 2026 (7 weeks)",
     description:
-      "Computer-vision platform detecting water overflows in a phosphate washing plant: 45 cameras with round-robin processing, JWT auth and roles, event log, Telegram/email notifications, analytics dashboard, deployed on AWS.",
+      "Computer-vision platform detecting water overflows in a phosphate washing plant: round-robin multi-camera monitoring, JWT auth and roles, event log, Telegram/email notifications and analytics dashboard, deployed on AWS.",
     stack: ["Python", "FastAPI", "React", "SQLite", "AWS EC2/S3"],
   },
   {
@@ -274,7 +289,7 @@ export const experience: TimelineItem[] = [
     org: "3LM Solutions",
     date: "Jun.–Jul. 2026 (6 weeks)",
     description:
-      "Security audit and fixes (IDOR, file uploads, input validation), Supervisor role end to end, server-side pagination on 14 pages, reporting dashboard with PDF/Excel export, on a 3-module HR platform with AI candidate scoring.",
+      "Security audit and fixes (IDOR, file uploads, input validation), Supervisor role end to end, server-side pagination, reporting dashboard with PDF/Excel export, on a 3-module HR platform with AI candidate scoring.",
     stack: ["Python", "FastAPI", "React", "MySQL", "Groq AI"],
   },
   {
@@ -334,6 +349,9 @@ export interface Project {
   tags: ProjectTag[];
   links: ProjectLink[];
   image?: string;
+  /** Featured cards without a screenshot: one-line pitch and a flow of steps. */
+  tagline?: string;
+  flow?: string;
   /** Short status, shown as a badge (e.g. "Work in progress"). */
   status?: string;
 }
@@ -352,6 +370,8 @@ export const projects: Project[] = [
   // ---- Featured ----------------------------------------------------------
   {
     id: "fraudly",
+    tagline: "Online exams with anti-cheat proctoring",
+    flow: "Angular → Gateway → 7 services → AI proctoring",
     title: "Fraudly — Anti-Cheating LMS",
     kind: "featured",
     description:
@@ -362,6 +382,8 @@ export const projects: Project[] = [
   },
   {
     id: "codevault",
+    tagline: "Save, search and share code snippets",
+    flow: "React → Spring Security → PostgreSQL",
     title: "CodeVault — Snippet Manager",
     kind: "featured",
     description:
@@ -375,6 +397,8 @@ export const projects: Project[] = [
   },
   {
     id: "banking",
+    tagline: "Banking microservices with an AI agent",
+    flow: "Gateway → Accounts · Customers → AI agent (MCP)",
     title: "Distributed Banking System",
     kind: "featured",
     description:
@@ -386,6 +410,8 @@ export const projects: Project[] = [
   },
   {
     id: "erp",
+    tagline: "Push to deploy, with monitoring",
+    flow: "GitHub Actions → Nexus → EC2 + Nginx → Grafana",
     title: "ERP System — DevOps Pipeline",
     kind: "featured",
     description:
@@ -407,6 +433,8 @@ export const projects: Project[] = [
   },
   {
     id: "motion",
+    tagline: "Real-time motion alerts",
+    flow: "Camera → OpenCV → Flask API → React",
     title: "Motion Detection System",
     kind: "featured",
     description:
@@ -532,8 +560,6 @@ export const projects: Project[] = [
 // ---------------------------------------------------------------------------
 export interface Skill {
   name: string;
-  /** Optional icon file. Without it, a text badge is shown. Linux paths are case-sensitive. */
-  icon?: string;
 }
 
 export interface SkillGroup {
@@ -541,31 +567,29 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
-const ICON = "/images/icon";
-
 export const skillsSection = { title: "Technical Skills" };
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
     skills: [
-      { name: "Java", icon: `${ICON}/java.png` },
-      { name: "Python", icon: `${ICON}/python.png` },
-      { name: "JavaScript", icon: `${ICON}/javascript.png` },
+      { name: "Java" },
+      { name: "Python" },
+      { name: "JavaScript" },
       { name: "TypeScript" },
-      { name: "PHP", icon: `${ICON}/php.png` },
-      { name: "C/C++", icon: `${ICON}/cpp.png` },
+      { name: "PHP" },
+      { name: "C/C++" },
     ],
   },
   {
     title: "Backend & Services",
     skills: [
-      { name: "Spring Boot", icon: `${ICON}/spring.png` },
+      { name: "Spring Boot" },
       { name: "Spring Cloud" },
       { name: "Spring AI" },
       { name: "FastAPI" },
       { name: "Flask" },
-      { name: "Laravel", icon: `${ICON}/laravel.png` },
+      { name: "Laravel" },
       { name: "Kafka" },
       { name: "JUnit" },
     ],
@@ -577,31 +601,31 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend",
     skills: [
-      { name: "React", icon: `${ICON}/react.png` },
-      { name: "Angular", icon: `${ICON}/Angular.png` },
+      { name: "React" },
+      { name: "Angular" },
       { name: "Next.js" },
       { name: "Tailwind CSS" },
-      { name: "HTML", icon: `${ICON}/html.png` },
-      { name: "CSS", icon: `${ICON}/css.png` },
+      { name: "HTML" },
+      { name: "CSS" },
     ],
   },
   {
     title: "Databases",
     skills: [
-      { name: "SQL", icon: `${ICON}/sql.png` },
+      { name: "SQL" },
       { name: "PostgreSQL" },
       { name: "MySQL" },
       { name: "SQLite" },
-      { name: "MongoDB", icon: `${ICON}/MongoDB.png` },
+      { name: "MongoDB" },
     ],
   },
   {
     title: "DevOps & Cloud",
     skills: [
-      { name: "Docker", icon: `${ICON}/Docker.png` },
-      { name: "AWS", icon: `${ICON}/AWS.png` },
-      { name: "Linux", icon: `${ICON}/Linux.png` },
-      { name: "Git", icon: `${ICON}/Git.png` },
+      { name: "Docker" },
+      { name: "AWS" },
+      { name: "Linux" },
+      { name: "Git" },
       { name: "GitHub Actions" },
       { name: "Nginx" },
     ],
@@ -612,17 +636,6 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-/** Icon file for a technology name (used by project placeholders). */
-const iconByName = new Map<string, string>();
-for (const group of skillGroups) {
-  for (const skill of group.skills) {
-    if (skill.icon) iconByName.set(skill.name.toLowerCase(), skill.icon);
-  }
-}
-export function iconFor(name: string): string | undefined {
-  return iconByName.get(name.toLowerCase());
-}
-
 // ---------------------------------------------------------------------------
 // Certifications
 // ---------------------------------------------------------------------------
@@ -630,7 +643,9 @@ export interface Certification {
   title: string;
   issuer: string;
   date?: string;
-  link: string;
+  /** Optional: no link means no badge online. */
+  link?: string;
+  icon: "java" | "cloud" | "aws" | "cisco" | "mongodb" | "spring";
 }
 
 export const certificationsSection = {
@@ -643,59 +658,75 @@ export const certifications: Certification[] = [
     title: "Oracle Certified Professional: Java SE 17 Developer",
     issuer: "Oracle",
     date: "May 2026",
+    icon: "java",
     link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=CB5AD006DD543E2302F5EBC07CFB229BC0C05F47EAC60EBE29EF6659182E6F97",
   },
   {
     title: "Oracle Cloud Infrastructure 2025 Certified Foundations Associate",
     issuer: "Oracle",
     date: "Oct. 2025",
+    icon: "cloud",
     link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=5102CAA8C0886208AA4AE7F14E5AADF0FAC1140676B12EE12B719CED1743263B",
   },
   {
     title: "AWS Academy Graduate — Cloud Foundations",
     issuer: "AWS",
+    icon: "aws",
     link: "https://www.credly.com/badges/bf9d4771-e488-4cff-aee5-ed296c976991/linked_in_profile",
   },
   {
     title: "AWS Academy Graduate — Cloud Security Foundations",
     issuer: "AWS",
+    icon: "aws",
     link: "https://www.credly.com/badges/ef987ccb-ec90-4054-bd0d-5660773c9540/linked_in_profile",
   },
   {
     title: "CCNA: Introduction to Networks",
     issuer: "Cisco",
+    icon: "cisco",
     link: "https://www.credly.com/badges/66d5d85d-3547-48ba-b2e5-ff5a712a5390/linked_in_profile",
   },
   {
     title: "Linux Essentials",
     issuer: "Cisco",
+    icon: "cisco",
     link: "https://www.credly.com/badges/5771c955-701c-4312-9d12-309edcc48a2f/linked_in_profile",
   },
   {
     title: "Linux Unhatched",
     issuer: "Cisco",
+    icon: "cisco",
     link: "https://www.credly.com/badges/6674fd5a-fd07-4308-bd0a-82e7fc84399f/linked_in_profile",
   },
   {
     title: "Python Essentials 1",
     issuer: "Cisco / OpenEDG",
+    icon: "cisco",
     link: "https://www.credly.com/badges/21986b08-462e-455b-8ab8-513a61ae5fc1/linked_in_profile",
   },
   {
     title: "Python Essentials 2",
     issuer: "Cisco / OpenEDG",
+    icon: "cisco",
     link: "https://www.credly.com/badges/6df12e2b-a4b8-4337-9fe7-14e2eb5b5f5a/linked_in_profile",
   },
   {
     title: "English for IT 2",
     issuer: "Cisco / OpenEDG",
+    icon: "cisco",
     link: "https://www.credly.com/badges/8d3c4e2d-0a9e-4201-8720-0821e5a2bfe6/linked_in_profile",
   },
   {
-    // TODO: confirm the exact MongoDB certificate name.
-    title: "MongoDB certificate (name to confirm)",
-    issuer: "MongoDB",
+    title: "Introduction to MongoDB",
+    issuer: "MongoDB University",
+    date: "Jan. 2026",
+    icon: "mongodb",
     link: "https://learn.mongodb.com/c/DZgHW17LQLOkrfh3lNSzyw",
+  },
+  {
+    title: "Spring Framework",
+    issuer: "ITIC Solution",
+    icon: "spring",
   },
 ];
 

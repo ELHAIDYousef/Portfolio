@@ -28,7 +28,7 @@ const icons: Record<GuideCard["icon"], LucideIcon> = {
 
 export default function Guide() {
   return (
-    <section id="guide" className="py-24 px-4 md:px-8 border-b border-border/40 relative">
+    <section id="guide" className="py-24 px-4 md:px-8 border-b border-border/40 relative overflow-hidden">
       <div className="max-w-5xl mx-auto">
         <SectionHeading title={guide.title} />
         <p className="text-center text-muted-foreground max-w-2xl mx-auto -mt-8 mb-12">

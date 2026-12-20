@@ -2,11 +2,23 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Award, ExternalLink } from "lucide-react";
+import { Cloud, ExternalLink, type LucideIcon } from "lucide-react";
+import { FaJava, FaAws } from "react-icons/fa";
+import { SiCisco, SiMongodb, SiSpring } from "react-icons/si";
+import type { IconType } from "react-icons";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExternalLink as SafeLink } from "@/components/ui/ExternalLink";
-import { certifications, certificationsSection } from "@/data/content";
+import { certifications, certificationsSection, type Certification } from "@/data/content";
+
+const issuerIcons: Record<Certification["icon"], IconType | LucideIcon> = {
+  java: FaJava,
+  cloud: Cloud,
+  aws: FaAws,
+  cisco: SiCisco,
+  mongodb: SiMongodb,
+  spring: SiSpring,
+};
 
 export default function Certifications() {
   return (
@@ -17,36 +29,52 @@ export default function Certifications() {
         <SectionHeading title={certificationsSection.title} />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
-            <motion.div
-              key={cert.link}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <SafeLink href={cert.link} aria-label={`${cert.title} — ${certificationsSection.linkLabel}`} className="group block h-full">
-                <Card className="h-full bg-background/50 backdrop-blur-sm border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 relative overflow-hidden group-hover:-translate-y-1">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <CardHeader className="pb-4">
-                    <CardTitle className="flex items-start justify-between">
-                      <div className="p-2.5 rounded-md bg-primary/10 text-primary">
-                        <Award className="h-6 w-6" />
-                      </div>
+          {certifications.map((cert, index) => {
+            const Icon = issuerIcons[cert.icon];
+            const card = (
+              <Card className="h-full bg-background/50 backdrop-blur-sm border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 relative overflow-hidden group-hover:-translate-y-1">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-start justify-between">
+                    <div className="p-2.5 rounded-md bg-primary/10 text-primary">
+                      <Icon className="h-6 w-6" aria-hidden />
+                    </div>
+                    {cert.link && (
                       <ExternalLink className="h-5 w-5 text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity group-hover:text-primary" />
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <h3 className="font-semibold text-lg mb-1.5 group-hover:text-primary transition-colors">{cert.title}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {cert.issuer}
-                      {cert.date ? ` · ${cert.date}` : ""}
-                    </p>
-                  </CardContent>
-                </Card>
-              </SafeLink>
-            </motion.div>
-          ))}
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <h3 className="font-semibold text-lg mb-1.5 group-hover:text-primary transition-colors">{cert.title}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {cert.link ? cert.issuer : `Issued by ${cert.issuer}`}
+                    {cert.date ? ` · ${cert.date}` : ""}
+                  </p>
+                </CardContent>
+              </Card>
+            );
+            return (
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+              >
+                {cert.link ? (
+                  <SafeLink
+                    href={cert.link}
+                    aria-label={`${cert.title} — ${certificationsSection.linkLabel}`}
+                    className="group block h-full"
+                  >
+                    {card}
+                  </SafeLink>
+                ) : (
+                  <div className="group h-full">{card}</div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

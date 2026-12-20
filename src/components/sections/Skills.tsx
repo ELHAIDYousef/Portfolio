@@ -2,11 +2,8 @@
 
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TechIcon } from "@/lib/techIcons";
 import { skillGroups, skillsSection } from "@/data/content";
-
-function initials(name: string) {
-  return name.replace(/[^A-Za-z0-9]/g, "").substring(0, 2).toUpperCase();
-}
 
 export default function Skills() {
   return (
@@ -33,20 +30,7 @@ export default function Skills() {
                     className="group flex flex-col items-center justify-center p-4 bg-background/50 backdrop-blur-sm border border-border/60 rounded-xl hover:border-[#44FE54] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(68,254,84,0.3)] min-h-[110px]"
                   >
                     <div className="h-12 w-12 mb-3 relative flex items-center justify-center rounded-lg bg-secondary border border-border/50 group-hover:border-[#44FE54]/50 group-hover:bg-[#44FE54]/5 transition-colors">
-                      {skill.icon ? (
-                        <img
-                          src={skill.icon}
-                          alt=""
-                          width={32}
-                          height={32}
-                          loading="lazy"
-                          className="max-h-8 max-w-8 object-contain"
-                        />
-                      ) : (
-                        <span aria-hidden="true" className="text-[#44FE54] font-bold text-lg">
-                          {initials(skill.name)}
-                        </span>
-                      )}
+                      <TechIcon name={skill.name} className="h-7 w-7" />
                     </div>
                     <span className="font-semibold text-sm text-foreground group-hover:text-[#44FE54] transition-colors text-center">
                       {skill.name}

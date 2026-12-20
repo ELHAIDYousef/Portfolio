@@ -27,7 +27,7 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
 
 export default function JobOffer() {
   return (
-    <section id="job-offer" className="py-24 px-4 md:px-8 border-b border-border/40 bg-zinc-50/50 dark:bg-black/50 relative">
+    <section id="job-offer" className="py-24 px-4 md:px-8 border-b border-border/40 bg-zinc-50/50 dark:bg-black/50 relative overflow-hidden">
       <div className="max-w-5xl mx-auto">
         <SectionHeading title={jobOffer.title} />
 

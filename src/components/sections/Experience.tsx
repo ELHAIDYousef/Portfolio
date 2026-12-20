@@ -47,7 +47,7 @@ function Timeline({ items }: { items: TimelineItem[] }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-4 md:px-8 border-b border-border/40 relative">
+    <section id="experience" className="py-24 px-4 md:px-8 border-b border-border/40 relative overflow-hidden">
       <div className="absolute left-0 top-1/2 -z-10 m-auto h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-[#44FE54]/10 opacity-20 blur-[120px]"></div>
 
       <div className="max-w-5xl mx-auto">

@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
-import { profile, footer } from "@/data/content";
+import { profile } from "@/data/content";
 
 // Sections below the hero are split into their own chunks (still server-rendered)
 const Guide = dynamic(() => import("@/components/sections/Guide"), { ssr: true });
@@ -35,7 +35,6 @@ export default function Home() {
         <p className="font-mono">
           &copy; {new Date().getFullYear()} {profile.name}
         </p>
-        <p className="font-mono mt-1">{footer.text}</p>
       </footer>
     </main>
   );
