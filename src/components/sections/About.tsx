@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ProfilePhoto } from "@/components/ui/ProfilePhoto";
 import { about, docs } from "@/data/content";
 
 export default function About() {
@@ -19,12 +18,8 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="grid md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-start"
+          className="max-w-3xl mx-auto"
         >
-          <div className="flex justify-center md:justify-start">
-            <ProfilePhoto className="h-48 w-48 md:h-64 md:w-64 text-5xl md:text-7xl" />
-          </div>
-
           <div className="flex flex-col gap-6">
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
               {about.paragraphs.map((p) => (

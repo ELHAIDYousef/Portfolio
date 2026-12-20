@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { ProfilePhoto } from "@/components/ui/ProfilePhoto";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { linkedin, profile } from "@/data/content";
 
@@ -21,7 +20,6 @@ export default function LinkedInSection() {
           className="rounded-xl border border-border/60 bg-background/50 p-6 md:p-8"
         >
           <div className="flex items-start gap-4">
-            <ProfilePhoto className="h-16 w-16 text-xl" />
             <div>
               <h3 className="text-xl font-semibold">{profile.name}</h3>
               <p className="text-muted-foreground">{linkedin.headline}</p>

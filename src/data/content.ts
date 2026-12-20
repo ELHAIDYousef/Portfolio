@@ -15,9 +15,6 @@ export const profile = {
   location: "Mohammedia, Morocco",
   github: "https://github.com/ELHAIDYousef",
   linkedin: "https://www.linkedin.com/in/yousef-elhaid/",
-  /** Path of your photo, e.g. "/images/profile.jpg". Empty shows the "YE" initials. */
-  photo: "",
-  initials: "YE",
   /** Roles typed under the name in the hero. */
   roles: [
     "Full Stack Developer",
@@ -254,7 +251,6 @@ export const about = {
     { value: "12", label: "certifications" },
     { value: "Final year", label: "GLSID, ENSET" },
   ],
-  photoAlt: "Portrait of Yousef ELHAID",
   buttonLabel: "Download CV",
 };
 
@@ -422,13 +418,14 @@ export const projects: Project[] = [
   },
   {
     id: "luxemarket",
+    tagline: "Minimalist online shop with marketing analytics",
+    flow: "React → FastAPI → PostgreSQL",
     title: "LuxeMarket — AI E-commerce",
     kind: "featured",
     description:
       "A Japandi-style online shop with built-in marketing analytics. React 19 and TypeScript front end, FastAPI back end, PostgreSQL, JWT authentication and Docker.",
     stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
     tags: ["Full stack"],
-    image: "/projects/project2.png",
     links: [{ label: "GitHub", url: `${GH}/luxe-market` }],
   },
   {
@@ -445,24 +442,26 @@ export const projects: Project[] = [
   },
   {
     id: "clubs",
+    tagline: "Clubs, events and room reservations",
+    flow: "React → Laravel API → MySQL",
     title: "Student Clubs Platform",
     kind: "featured",
     description:
       "A web platform that centralizes student clubs, events, announcements and room or material reservations in a university.",
     stack: ["Laravel", "PHP", "React", "MySQL"],
     tags: ["Full stack"],
-    image: "/projects/project1.png",
     links: [{ label: "GitHub", url: `${GH}/gestion_clubs` }],
   },
   {
     id: "stock",
+    tagline: "Stock, clients and PDF invoices",
+    flow: "Angular → Spring Boot → MySQL → JasperReports",
     title: "Stock & Invoicing Management",
     kind: "featured",
     description:
       "Built during my ITIC internship. Spring Boot REST API with JWT security and PDF invoices from JasperReports, plus an Angular dashboard with charts for products, clients, suppliers and orders.",
     stack: ["Spring Boot", "Angular", "MySQL", "JasperReports", "JWT"],
     tags: ["Full stack"],
-    image: "/projects/project3.png",
     links: [
       { label: "Backend", url: `${GH}/pfe-gestion-stock-backend` },
       { label: "Frontend", url: `${GH}/pfe-gestion-stock-frontend` },
