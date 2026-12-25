@@ -20,7 +20,7 @@ export default function Videos() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <VideoEmbed id={videos[item.key]} title={item.title} />
+              <VideoEmbed video={videos[item.key]} title={item.title} />
               <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
             </motion.div>

@@ -138,7 +138,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="w-full max-w-2xl mb-10"
         >
-          <VideoEmbed id={videos.hyperdocTour} title={hero.tourTitle} />
+          <VideoEmbed video={videos.hyperdocTour} title={hero.tourTitle} />
         </motion.div>
 
         <motion.div

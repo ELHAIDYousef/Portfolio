@@ -20,7 +20,7 @@ npm test         # unit tests for src/lib (Node's built-in test runner)
 
 ## Edit the content
 
-All text lives in **`src/data/content.ts`**: profile, job offer, experience, projects, skills, certifications, contact and the YouTube video ids (`videos.hyperdocTour`, `videos.videoResume`, `videos.pitch`). An empty video id shows a "Video coming soon" placeholder.
+All text lives in **`src/data/content.ts`**: profile, job offer, experience, projects, skills, certifications, contact and the video sources (`videos.hyperdocTour`, `videos.videoResume`, `videos.pitch`: provider + id). An empty video id shows a "Video coming soon" placeholder.
 
 Put the PDFs in `public/docs/` with these exact names:
 
@@ -32,6 +32,6 @@ Put the PDFs in `public/docs/` with these exact names:
 
 - Security headers in `next.config.ts` (nosniff, referrer policy, frame deny, permissions policy).
 - External links use `target="_blank" rel="noopener noreferrer"`.
-- YouTube embeds use `youtube-nocookie.com`, and the video id is validated before use.
+- Video embeds (YouTube no-cookie or Google Drive preview) only load when the id passes a strict format check.
 - The contact form builds its `mailto:` link with `encodeURIComponent` on every value.
 - No tracking scripts, no secrets, no `dangerouslySetInnerHTML`.

@@ -25,11 +25,17 @@ export const profile = {
   subtitle: "Final-year software engineering student @ ENSET Mohammedia",
 };
 
-/** YouTube video ids (Unlisted videos). Leave "" until the video is online. */
-export const videos = {
-  hyperdocTour: "", // 1-minute hyperdoc tour (hero)
-  videoResume: "", // 1-minute video resume
-  pitch: "", // 3-minute pitch
+export interface VideoSource {
+  provider: "youtube" | "drive";
+  /** YouTube video id, or Google Drive file id. Leave "" until the video is online. */
+  id: string;
+}
+
+/** Videos of the site. Drive files must be shared as "Anyone with the link". */
+export const videos: Record<"hyperdocTour" | "videoResume" | "pitch", VideoSource> = {
+  hyperdocTour: { provider: "youtube", id: "" }, // 1-minute hyperdoc tour (hero), to record
+  videoResume: { provider: "drive", id: "1z2e-w6sEsdxTG_chqQhsfFkZt5wbS2o7" }, // 1-minute video resume
+  pitch: { provider: "drive", id: "1MwWhem7flatIkSQLAsSzbxDrJjpPOjdA" }, // 3-minute pitch
 };
 
 export const docs = {

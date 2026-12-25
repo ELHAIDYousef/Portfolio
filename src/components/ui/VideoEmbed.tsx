@@ -1,19 +1,28 @@
 import { Clapperboard } from "lucide-react";
 import { isValidYouTubeId, youtubeEmbedUrl } from "@/lib/youtube";
-import { videosSection } from "@/data/content";
+import { isValidDriveId, driveEmbedUrl } from "@/lib/drive";
+import { videosSection, type VideoSource } from "@/data/content";
 
 interface VideoEmbedProps {
-  /** YouTube video id. Empty (or invalid) shows a "coming soon" placeholder. */
-  id: string;
+  /** Empty or invalid id shows a "coming soon" placeholder. */
+  video: VideoSource;
   title: string;
 }
 
-export function VideoEmbed({ id, title }: VideoEmbedProps) {
+/** Embed URL if the id is valid for its provider, otherwise null. */
+function embedUrl({ provider, id }: VideoSource): string | null {
+  if (provider === "youtube") return isValidYouTubeId(id) ? youtubeEmbedUrl(id) : null;
+  if (provider === "drive") return isValidDriveId(id) ? driveEmbedUrl(id) : null;
+  return null;
+}
+
+export function VideoEmbed({ video, title }: VideoEmbedProps) {
+  const src = embedUrl(video);
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[#44FE54]/30 bg-black shadow-[0_0_30px_rgba(68,254,84,0.08)]">
-      {isValidYouTubeId(id) ? (
+      {src ? (
         <iframe
-          src={youtubeEmbedUrl(id)}
+          src={src}
           title={title}
           loading="lazy"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
