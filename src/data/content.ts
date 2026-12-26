@@ -33,7 +33,7 @@ export interface VideoSource {
 
 /** Videos of the site. Drive files must be shared as "Anyone with the link". */
 export const videos: Record<"hyperdocTour" | "videoResume" | "pitch", VideoSource> = {
-  hyperdocTour: { provider: "youtube", id: "" }, // 1-minute hyperdoc tour (hero), to record
+  hyperdocTour: { provider: "drive", id: "1nNrXYowbc3qaDKo7bE2jlcNEtOYujrMp" }, // 1-minute hyperdoc tour (hero)
   videoResume: { provider: "drive", id: "1z2e-w6sEsdxTG_chqQhsfFkZt5wbS2o7" }, // 1-minute video resume
   pitch: { provider: "drive", id: "1MwWhem7flatIkSQLAsSzbxDrJjpPOjdA" }, // 3-minute pitch
 };
